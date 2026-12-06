@@ -1,0 +1,79 @@
+<section class="relative min-h-[52vh] lg:min-h-[58vh] bg-navy overflow-hidden flex items-center">
+  <div class="hero-image absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=2400&q=80&auto=format&fit=crop"
+      [alt]="'markets_page.hero_image_alt' | translate"
+      class="w-full h-full object-cover blur-[2px]"
+      loading="eager">
+
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/45 via-navy/55 to-navy/85"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-32 pb-16 w-full">
+    <div appReveal class="eyebrow-line mb-6">{{ 'nav.markets' | translate }}</div>
+    <h1 appReveal="fade" [revealDelay]="100" class="font-display font-light text-display-xl text-cream max-w-4xl">
+      {{ 'markets_page.hero_title_1' | translate }} <span class="italic-display">{{ 'markets_page.hero_title_em1' | translate }}</span>,<br>
+      {{ 'markets_page.hero_title_2' | translate }} <span class="italic-display">{{ 'markets_page.hero_title_em2' | translate }}</span>.
+    </h1>
+  </div>
+</section>
+
+<section class="relative bg-cream text-navy">
+  @for (m of items; track m.key; let i = $index; let isEven = $even) {
+    <article class="border-b border-gold-700/20 last:border-b-0">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          <div appReveal="clip" class="lg:col-span-6" [class.lg:order-2]="!isEven">
+            <div class="card-image aspect-[4/3] relative shadow-luxe">
+              <img [src]="m.image" [alt]="('markets.' + m.key + '.title') | translate"
+                   class="w-full h-full object-cover" loading="lazy">
+
+              <div class="badge-gold absolute bottom-4 right-4 !flex-col !items-start !gap-1 !px-4 !py-2.5">
+                <div class="text-gold-lt font-display text-2xl leading-none">{{ m.stat.value }}</div>
+                <div class="text-cream/85 text-xs uppercase tracking-[0.18em]">{{ m.stat.labelKey | translate }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div appReveal [revealDelay]="120" class="lg:col-span-6" [class.lg:order-1]="!isEven">
+            <div class="step-num text-5xl mb-4">/ 0{{ i + 1 }}</div>
+            <h2 class="font-display text-display-md text-navy mb-5">
+              {{ ('markets.' + m.key + '.title') | translate }}
+            </h2>
+            <p class="text-navy/85 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+              {{ ('markets.' + m.text_key) | translate }}
+            </p>
+
+            <div class="eyebrow-line mb-5">{{ 'markets_page.hubs_eyebrow' | translate }}</div>
+            <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+              @for (h of m.hubKeys; track h) {
+                <div class="flex items-center gap-3 text-navy border-b border-gold-700/20 pb-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-700 shrink-0"></span>
+                  <span class="font-display text-lg sm:text-xl">{{ ('hubs.' + h) | translate }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="relative py-20 lg:py-28 bg-navy overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial opacity-70 pointer-events-none"></div>
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center">
+    <div appReveal class="text-gold font-display text-7xl leading-none mb-4">"</div>
+    <blockquote appReveal [revealDelay]="100" class="font-display text-3xl md:text-5xl text-cream leading-tight max-w-4xl mx-auto">
+      {{ 'markets_page.quote_1' | translate }}
+      <span class="italic-display">{{ 'markets_page.quote_em' | translate }}</span>
+      {{ 'markets_page.quote_2' | translate }}
+    </blockquote>
+    <div appReveal [revealDelay]="200" class="mt-10 flex items-center justify-center gap-4">
+      <div class="w-12 h-px bg-gold"></div>
+      <span class="text-cream/80 text-xs uppercase tracking-[0.22em]">{{ 'markets_page.manifesto' | translate }}</span>
+      <div class="w-12 h-px bg-gold"></div>
+    </div>
+  </div>
+</section>

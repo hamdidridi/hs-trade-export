@@ -1,0 +1,82 @@
+<footer class="relative bg-navy overflow-hidden">
+  <!-- Decorative background -->
+  <div class="absolute inset-0 bg-navy-radial pointer-events-none opacity-65"></div>
+  <div class="absolute top-0 inset-x-0 hairline-gold"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 lg:pt-20 pb-10">
+
+    <!-- Closing CTA statement -->
+    <div appReveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+      <div class="max-w-2xl">
+        <div class="eyebrow-line mb-4">{{ 'footer.contact_eyebrow' | translate }}</div>
+        <h2 class="font-display text-display-md text-cream leading-[1.05]">
+          {{ 'footer.cta_title' | translate }}
+          <span class="italic-display">{{ 'footer.cta_title_em' | translate }}</span>
+        </h2>
+      </div>
+      <div class="shrink-0">
+        <a routerLink="/contact" appClickTrack="footer.cta"
+           class="btn-gold">{{ 'footer.cta_btn' | translate }}</a>
+      </div>
+    </div>
+
+    <!-- Hairline -->
+    <div class="h-px bg-gold/20 mb-12"></div>
+
+    <!-- 4-column grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 mb-14">
+      <div class="lg:col-span-4">
+        <div class="flex items-center gap-3.5 mb-5">
+          <span class="logo-mark"></span>
+          <div class="leading-tight">
+            <div class="font-display text-xl text-cream">HS-Trade</div>
+            <div class="text-xs uppercase tracking-[0.28em] text-gold">&amp; Logistics</div>
+          </div>
+        </div>
+        <p class="text-cream/80 text-sm leading-relaxed max-w-xs">
+          {{ 'footer.tagline' | translate }}
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <div class="eyebrow mb-4">{{ 'footer.contact_eyebrow' | translate }}</div>
+        <a href="mailto:contact@hstradings.com" appClickTrack="footer.email"
+           class="block text-cream hover:text-gold text-base mb-2.5 transition-colors">
+          contact&#64;hstradings.com
+        </a>
+        <p class="text-cream/75 text-sm">{{ 'footer.location' | translate }}</p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="eyebrow mb-4">{{ 'footer.explore' | translate }}</div>
+        <ul class="space-y-2.5 text-sm">
+          <li><a routerLink="/about"    class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'nav.about' | translate }}</a></li>
+          <li><a routerLink="/services" class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'nav.services' | translate }}</a></li>
+          <li><a routerLink="/markets"  class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'nav.markets' | translate }}</a></li>
+          <li><a routerLink="/contact"  class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'nav.contact' | translate }}</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <div class="eyebrow mb-4">{{ 'footer.services_label' | translate }}</div>
+        <ul class="space-y-2.5 text-sm">
+          <li><a routerLink="/services" appClickTrack="footer.services"  class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'expertise.cards.export.title' | translate }}</a></li>
+          <li><a routerLink="/services" appClickTrack="footer.logistics" class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'expertise.cards.logistics.title' | translate }}</a></li>
+          <li><a routerLink="/services" appClickTrack="footer.sourcing"  class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'expertise.cards.sourcing.title' | translate }}</a></li>
+          <li><a routerLink="/services" appClickTrack="footer.customs"   class="text-cream/80 hover:text-gold transition-colors inline-block py-0.5">{{ 'expertise.cards.customs.title' | translate }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="h-px bg-gold/20 mb-8"></div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-cream/75">
+      <div>© {{ year }} HS-Trade &amp; Logistics — {{ 'footer.rights' | translate }}</div>
+      <div class="flex items-center gap-6">
+        <a routerLink="/legal"   appClickTrack="footer.legal"   class="hover:text-gold transition-colors">{{ 'footer.legal' | translate }}</a>
+        <a routerLink="/privacy" appClickTrack="footer.privacy" class="hover:text-gold transition-colors">{{ 'footer.privacy' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</footer>

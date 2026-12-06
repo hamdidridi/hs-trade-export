@@ -1,0 +1,111 @@
+<header class="fixed top-0 inset-x-0 z-50 transition-all duration-500" [ngClass]="scrolled()
+    ? 'bg-navy/95 backdrop-blur-xl border-b border-gold/20 py-2.5 shadow-luxe'
+    : 'bg-gradient-to-b from-navy/85 to-transparent py-3.5'">
+
+  <div class="max-w-[1440px] mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-12">
+
+    <!-- Logo -->
+    <a routerLink="/" class="flex items-center gap-3 group shrink-0" appClickTrack="nav.logo">
+      <div class="h-14 lg:h-16 w-20 lg:w-24 overflow-hidden flex items-center justify-center">
+        <img src="assets/images/rmgold1.png" alt="HS-Trade & Logistics"
+          class="h-24 lg:h-28 w-24 lg:w-28 max-w-none object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-lg">
+      </div>
+    </a>
+
+    <!-- Center nav -->
+    <nav class="hidden lg:flex items-center gap-8 xl:gap-10 text-xs uppercase tracking-[0.2em] font-medium">
+      <a routerLink="/" routerLinkActive="text-gold is-active" [routerLinkActiveOptions]="{ exact: true }"
+        appClickTrack="nav.home" class="nav-link text-cream/90 hover:text-gold">
+        {{ 'nav.home' | translate }}
+      </a>
+      <a routerLink="/about" routerLinkActive="text-gold is-active" appClickTrack="nav.about"
+        class="nav-link text-cream/90 hover:text-gold">{{ 'nav.about' | translate }}</a>
+      <a routerLink="/services" routerLinkActive="text-gold is-active" appClickTrack="nav.services"
+        class="nav-link text-cream/90 hover:text-gold">{{ 'nav.services' | translate }}</a>
+      <a routerLink="/markets" routerLinkActive="text-gold is-active" appClickTrack="nav.markets"
+        class="nav-link text-cream/90 hover:text-gold">{{ 'nav.markets' | translate }}</a>
+      <a routerLink="/contact" routerLinkActive="text-gold is-active" appClickTrack="nav.contact"
+        class="nav-link text-cream/90 hover:text-gold">{{ 'nav.contact' | translate }}</a>
+    </nav>
+
+    <div class="flex items-center gap-4 lg:gap-5">
+      <!-- Language -->
+      <div class="hidden sm:flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] bg-navy-800/70 border border-gold/20 rounded-sm px-2.5 py-1.5">
+        @for (l of langs; track l; let i = $index) {
+        @if (i > 0) { <span class="text-gold/40">/</span> }
+        <button type="button" (click)="switch(l)" appClickTrack="nav.lang.{{l}}"
+          class="px-1 transition-colors font-semibold"
+          [ngClass]="current() === l ? 'text-gold' : 'text-cream/80 hover:text-gold'">
+          {{ l }}
+        </button>
+        }
+      </div>
+
+      <a routerLink="/contact" appClickTrack="nav.cta.quote"
+        class="hidden md:inline-flex btn-outline-gold !py-2.5 !px-5 !text-xs">
+        {{ 'nav.quote' | translate }}
+      </a>
+
+      <button type="button" class="lg:hidden text-cream hover:text-gold p-2 transition-colors"
+        (click)="mobileOpen.set(!mobileOpen())"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-label="Menu">
+        <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5">
+          @if (!mobileOpen()) {
+          <path d="M4 8h16M4 16h16" /> }
+          @else {
+          <path d="M6 6l12 12M18 6L6 18" /> }
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (mobileOpen()) {
+  <div class="lg:hidden bg-navy/95 backdrop-blur-xl border-t border-gold/20 px-6 py-8 space-y-5 animate-fade-in shadow-luxe">
+    <a routerLink="/" routerLinkActive="text-gold" [routerLinkActiveOptions]="{ exact: true }"
+       (click)="mobileOpen.set(false)" appClickTrack="nav.mob.home"
+       class="block font-display text-2xl sm:text-3xl text-cream/90 hover:text-gold transition-colors">
+      {{ 'nav.home' | translate }}
+    </a>
+    <a routerLink="/about" routerLinkActive="text-gold"
+       (click)="mobileOpen.set(false)" appClickTrack="nav.mob.about"
+       class="block font-display text-2xl sm:text-3xl text-cream/90 hover:text-gold transition-colors">
+      {{ 'nav.about' | translate }}
+    </a>
+    <a routerLink="/services" routerLinkActive="text-gold"
+       (click)="mobileOpen.set(false)" appClickTrack="nav.mob.services"
+       class="block font-display text-2xl sm:text-3xl text-cream/90 hover:text-gold transition-colors">
+      {{ 'nav.services' | translate }}
+    </a>
+    <a routerLink="/markets" routerLinkActive="text-gold"
+       (click)="mobileOpen.set(false)" appClickTrack="nav.mob.markets"
+       class="block font-display text-2xl sm:text-3xl text-cream/90 hover:text-gold transition-colors">
+      {{ 'nav.markets' | translate }}
+    </a>
+    <a routerLink="/contact" routerLinkActive="text-gold"
+       (click)="mobileOpen.set(false)" appClickTrack="nav.mob.contact"
+       class="block font-display text-2xl sm:text-3xl text-cream/90 hover:text-gold transition-colors">
+      {{ 'nav.contact' | translate }}
+    </a>
+
+    <div class="pt-5 border-t border-gold/20 flex flex-wrap items-center justify-between gap-4">
+      <a routerLink="/contact" (click)="mobileOpen.set(false)" appClickTrack="nav.mob.cta"
+         class="inline-flex btn-gold !py-3 !px-6 !text-xs">
+        {{ 'nav.quote' | translate }}
+      </a>
+
+      <div class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] bg-navy-800/80 border border-gold/20 rounded-sm px-3 py-2">
+        @for (l of langs; track l; let i = $index) {
+          @if (i > 0) { <span class="text-gold/40">/</span> }
+          <button type="button" (click)="switch(l)" appClickTrack="nav.mob.lang.{{l}}"
+            class="px-1 transition-colors font-semibold"
+            [ngClass]="current() === l ? 'text-gold' : 'text-cream/80 hover:text-gold'">
+            {{ l }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+  }
+</header>

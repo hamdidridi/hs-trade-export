@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+/* Hero background subtle zoom */
+.hero-image img {
+  animation: heroZoom 20s ease-out both;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+section {
+  position: relative;
+}

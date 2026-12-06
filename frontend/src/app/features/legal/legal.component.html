@@ -1,0 +1,51 @@
+<section class="relative min-h-[75vh] bg-navy pt-32 lg:pt-36 pb-20 lg:pb-24 overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial opacity-70 pointer-events-none"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div appReveal class="mb-12 lg:mb-16">
+      <div class="eyebrow-line mb-6">{{ 'legal.eyebrow' | translate }}</div>
+      <h1 class="font-display font-light text-display-lg text-cream">
+        {{ 'legal.title' | translate }} <span class="italic-display">{{ 'legal.title_em' | translate }}</span>
+      </h1>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-3">
+        <div class="lg:sticky lg:top-28 space-y-2 text-sm">
+          <a href="#editeur" class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'legal.toc.publisher' | translate }}</a>
+          <a href="#contact"  class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'legal.toc.contact' | translate }}</a>
+          <a href="#hosting"  class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'legal.toc.hosting' | translate }}</a>
+          <a href="#ip"       class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'legal.toc.ip' | translate }}</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-9 space-y-12">
+        <div id="editeur" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-3">{{ 'legal.toc.publisher' | translate }}</div>
+          <p class="font-display text-3xl text-cream mb-2">{{ 'brand.name' | translate }}</p>
+          <p class="text-cream/85 text-base">{{ 'legal.publisher_country' | translate }}</p>
+        </div>
+
+        <div id="contact" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-3">{{ 'legal.toc.contact' | translate }}</div>
+          <a href="mailto:contact@hstradings.com" class="font-display text-3xl text-cream hover:text-gold-lt transition-colors">
+            contact&#64;hstradings.com
+          </a>
+        </div>
+
+        <div id="hosting" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-3">{{ 'legal.toc.hosting' | translate }}</div>
+          <p class="text-cream/90 text-base mb-1.5">{{ 'legal.hosting_frontend' | translate }}</p>
+          <p class="text-cream/90 text-base">{{ 'legal.hosting_backend' | translate }}</p>
+        </div>
+
+        <div id="ip" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-3">{{ 'legal.toc.ip' | translate }}</div>
+          <p class="text-cream/85 text-base leading-relaxed max-w-2xl">
+            {{ 'legal.ip_text' | translate }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

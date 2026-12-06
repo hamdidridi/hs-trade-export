@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: hstrade-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: hstrade
+      MYSQL_USER: hstrade
+      MYSQL_PASSWORD: hstrade
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uhstrade", "-phstrade"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: hstrade-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: hstrade
+      DB_USER: hstrade
+      DB_PASSWORD: hstrade
+      ALLOWED_ORIGINS: http://localhost:4200,http://localhost:8081
+      JWT_SECRET: dev-secret-change-me-min-32-chars-please
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ChangeMe!2026
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: hstrade-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql_data:

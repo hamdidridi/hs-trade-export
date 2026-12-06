@@ -1,0 +1,50 @@
+<section class="relative min-h-[75vh] bg-navy pt-32 lg:pt-36 pb-20 lg:pb-24 overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial opacity-70 pointer-events-none"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div appReveal class="mb-12 lg:mb-16">
+      <div class="eyebrow-line mb-6">{{ 'privacy.eyebrow' | translate }}</div>
+      <h1 class="font-display font-light text-display-lg text-cream">
+        {{ 'privacy.title' | translate }}<br>
+        <span class="italic-display">{{ 'privacy.title_em' | translate }}</span>
+      </h1>
+      <p class="text-cream/85 text-base sm:text-lg mt-6 max-w-2xl leading-relaxed">
+        {{ 'privacy.intro' | translate }}
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-3">
+        <div class="lg:sticky lg:top-28 space-y-2 text-sm">
+          <a href="#collected" class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'privacy.toc.collected' | translate }}</a>
+          <a href="#analytics" class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'privacy.toc.analytics' | translate }}</a>
+          <a href="#rights"    class="block text-cream/80 hover:text-gold-lt transition-colors border-l-2 border-gold/30 hover:border-gold pl-4 py-1.5">{{ 'privacy.toc.rights' | translate }}</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-9 space-y-12">
+        <div id="collected" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-4">{{ 'privacy.toc.collected' | translate }}</div>
+          <p class="text-cream/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+            {{ 'privacy.collected_text' | translate }}
+          </p>
+        </div>
+
+        <div id="analytics" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-4">{{ 'privacy.toc.analytics' | translate }}</div>
+          <p class="text-cream/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+            {{ 'privacy.analytics_text' | translate }}
+          </p>
+        </div>
+
+        <div id="rights" appReveal class="border-t border-gold/20 pt-8">
+          <div class="eyebrow mb-4">{{ 'privacy.toc.rights' | translate }}</div>
+          <p class="text-cream/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+            {{ 'privacy.rights_text' | translate }}
+            <a href="mailto:contact@hstradings.com" class="text-gold-lt hover:underline">contact&#64;hstradings.com</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

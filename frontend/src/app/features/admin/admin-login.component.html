@@ -1,0 +1,78 @@
+<section class="min-h-screen bg-navy flex flex-col relative overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-navy-radial opacity-70 pointer-events-none"></div>
+
+  <!-- Top bar -->
+  <div class="relative border-b border-gold/20 px-5 sm:px-8 lg:px-12 py-4 flex justify-between items-center">
+    <a routerLink="/" class="flex items-center gap-3.5 group">
+      <span class="logo-mark"></span>
+      <div class="leading-tight">
+        <div class="font-display text-xl text-cream group-hover:text-gold-lt transition-colors">HS-Trade</div>
+        <div class="text-xs uppercase tracking-[0.26em] text-gold">/ Admin</div>
+      </div>
+    </a>
+    <div class="badge-gold">
+      <span class="w-1.5 h-1.5 rounded-full bg-gold animate-blink"></span>
+      <span>{{ 'admin.private_space' | translate }}</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="relative flex-1 grid lg:grid-cols-12">
+    <!-- Left: hero image + quote -->
+    <div class="hidden lg:flex lg:col-span-6 relative overflow-hidden">
+      <div class="hero-image absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1600&q=80&auto=format&fit=crop"
+             alt="Port" class="w-full h-full object-cover">
+      </div>
+      <div class="relative z-10 p-12 xl:p-16 flex flex-col justify-between w-full">
+        <div>
+          <div class="eyebrow-line mb-6">{{ 'admin.manifesto' | translate }}</div>
+          <blockquote class="font-display text-4xl text-cream leading-tight max-w-md">
+            {{ 'admin.quote_1' | translate }} <span class="italic-display">{{ 'admin.quote_em1' | translate }}</span>.<br>
+            {{ 'admin.quote_2' | translate }} <span class="italic-display">{{ 'admin.quote_em2' | translate }}</span>.
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-px bg-gold"></div>
+          <span class="text-cream/85 text-xs uppercase tracking-[0.2em]">HS-Trade &amp; Logistics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 lg:p-16 relative">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="w-full max-w-md space-y-8 card-dark p-8 sm:p-10">
+        <div>
+          <div class="eyebrow-line mb-5">{{ 'admin.auth_eyebrow' | translate }}</div>
+          <h1 class="font-display text-4xl sm:text-5xl text-cream mb-2">
+            {{ 'admin.welcome' | translate }}
+          </h1>
+          <p class="text-cream/80 text-sm sm:text-base">{{ 'admin.login_subtitle' | translate }}</p>
+        </div>
+
+        <div class="space-y-5 pt-2">
+          <label class="block">
+            <span class="eyebrow mb-2 block">{{ 'admin.username' | translate }}</span>
+            <input formControlName="username" class="field-dark" autocomplete="username">
+          </label>
+          <label class="block">
+            <span class="eyebrow mb-2 block">{{ 'admin.password' | translate }}</span>
+            <input type="password" formControlName="password" class="field-dark" autocomplete="current-password">
+          </label>
+        </div>
+
+        <button type="submit" class="btn-gold w-full justify-center !py-4"
+                [disabled]="form.invalid || loading()">
+          @if (loading()) { {{ 'admin.signing_in' | translate }} } @else { {{ 'admin.sign_in' | translate }} }
+        </button>
+
+        @if (error()) {
+          <p class="text-gold-lt border-l-2 border-gold pl-4 py-3 text-sm bg-gold/10 rounded-r-sm">
+            {{ 'admin.invalid_credentials' | translate }}
+          </p>
+        }
+      </form>
+    </div>
+  </div>
+</section>

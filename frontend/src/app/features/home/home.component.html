@@ -1,0 +1,241 @@
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="relative min-h-[92vh] lg:min-h-screen bg-navy overflow-hidden flex flex-col justify-between">
+
+  <!-- Background image -->
+  <div class="hero-image absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=2400&q=80&auto=format&fit=crop"
+      [alt]="'hero.image_alt' | translate" class="w-full h-full object-cover blur-[2px]" loading="eager">
+  </div>
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-navy/45 via-navy/55 to-navy/90 z-0"></div>
+
+  <!-- Hero content -->
+  <div class="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-36 pb-10 flex-1 flex flex-col justify-center">
+    <div class="max-w-4xl">
+      <h1 appReveal="fade" class="font-display font-light text-display-xl text-cream mb-6 sm:mb-8">
+        {{ 'hero.title_line1' | translate }}<br>
+        <span class="italic-display">{{ 'hero.title_em' | translate }}</span><br>
+        {{ 'hero.title_line3' | translate }}
+      </h1>
+
+      <p appReveal [revealDelay]="200" class="text-cream/90 text-base sm:text-lg max-w-xl mb-10 leading-relaxed">
+        {{ 'brand.tagline1' | translate }} {{ 'brand.tagline2' | translate }}
+        {{ 'hero.subtitle' | translate }}
+      </p>
+
+      <div appReveal [revealDelay]="400" class="flex flex-wrap gap-4">
+        <a routerLink="/services" appClickTrack="hero.cta.services" class="btn-gold">
+          {{ 'hero.cta_primary' | translate }}
+        </a>
+        <a routerLink="/contact" appClickTrack="hero.cta.contact" class="btn-outline-gold">
+          {{ 'hero.cta_secondary' | translate }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Achievement bar -->
+    <div appReveal [revealDelay]="600"
+      class="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-0 bg-navy/90 backdrop-blur-md border border-gold/25 rounded-sm max-w-4xl shadow-luxe">
+      @for (a of achievements; track a.labelKey) {
+      <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-gold/20 last:border-b-0 last:border-r-0 group cursor-default hover:bg-navy-800/50 transition-colors">
+        <div class="flex items-center gap-2.5 mb-1">
+          <div class="w-2 h-2 rounded-full bg-gold animate-pulse-gold shrink-0"></div>
+          <div class="font-display text-3xl sm:text-4xl text-gold group-hover:text-gold-lt transition-colors leading-none">
+            {{ a.value }}
+          </div>
+        </div>
+        <div class="text-cream/85 text-xs uppercase tracking-[0.18em] font-medium mt-2">{{ a.labelKey | translate }}</div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="relative z-20 pb-6 hidden sm:flex flex-col items-center gap-2">
+    <div class="w-px h-8 bg-gradient-to-b from-transparent to-gold/70 animate-pulse"></div>
+    <span class="text-gold-lt text-xs uppercase tracking-[0.35em]">{{ 'hero.scroll' | translate }}</span>
+  </div>
+</section>
+
+<!-- =========================================================
+     SERVICES — Dark grid avec icônes
+     ========================================================= -->
+<section class="relative py-20 lg:py-28 bg-navy overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial pointer-events-none"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28">
+        <div appReveal class="eyebrow-line mb-5">{{ 'services.eyebrow' | translate }}</div>
+        <h2 appReveal [revealDelay]="100" class="font-display text-display-md text-cream mb-5">
+          {{ 'services.title' | translate }}<br>
+          <span class="italic-display">{{ 'services.title_em' | translate }}</span>
+        </h2>
+        <p appReveal [revealDelay]="200" class="text-cream/85 text-base leading-relaxed mb-8 max-w-sm">
+          {{ 'services.description' | translate }}
+        </p>
+        <a routerLink="/services" appClickTrack="home.services.explore" class="btn-outline-gold">
+          {{ 'services.cta' | translate }}
+        </a>
+      </div>
+
+      <div class="lg:col-span-8 grid sm:grid-cols-2 gap-5">
+        @for (s of services; track s.key; let i = $index; let isLast = $last) {
+        <article appReveal [revealDelay]="i * 80"
+          class="card-dark p-7 lg:p-8 cursor-pointer group flex flex-col justify-between"
+          [class.sm:col-span-2]="isLast"
+          [class.sm:flex-row]="isLast"
+          [class.sm:items-center]="isLast"
+          [class.sm:gap-8]="isLast"
+          appClickTrack="home.service.{{ s.key }}">
+          <div class="card-icon w-11 h-11 text-gold shrink-0 transition-all duration-500"
+               [class.mb-6]="!isLast"
+               [class.mb-5]="isLast"
+               [class.sm:mb-0]="isLast">
+            <svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path [attr.d]="s.icon" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display text-2xl text-cream mb-2.5 group-hover:text-gold-lt transition-colors">
+              {{ ('expertise.cards.' + s.key + '.title') | translate }}
+            </h3>
+            <p class="text-cream/80 text-sm sm:text-[15px] leading-relaxed">
+              {{ ('expertise.cards.' + s.key + '.text') | translate }}
+            </p>
+          </div>
+        </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROCESS — Numéros dorés en ligne
+     ========================================================= -->
+<section class="relative py-20 lg:py-28 bg-cream text-navy overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-4">
+        <div appReveal class="eyebrow-line mb-5">{{ 'process.eyebrow' | translate }}</div>
+        <h2 appReveal [revealDelay]="100" class="font-display text-display-md text-navy">
+          {{ 'process.title' | translate }}<br>
+          <span class="italic-display">{{ 'process.title_em' | translate }}</span>
+        </h2>
+        <a routerLink="/about" appClickTrack="home.process.more" class="btn-outline-light mt-8">
+          {{ 'process.cta' | translate }}
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="relative">
+          <!-- Connecting line bounded strictly between step 1 and step 5 -->
+          <div class="hidden md:block absolute top-6 left-[10%] right-[10%] h-px bg-gold-700/35"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 md:gap-6 relative">
+            @for (step of process; track step.num; let i = $index) {
+            <div appReveal [revealDelay]="i * 100" class="text-center md:text-left group">
+              <div class="relative inline-flex mb-4 md:block">
+                <div
+                  class="w-12 h-12 rounded-full bg-cream border-2 border-gold-700 flex items-center justify-center relative z-10 md:mx-0 mx-auto transition-transform duration-300 group-hover:scale-110 group-hover:bg-gold-700">
+                  <span class="step-num text-xl transition-colors duration-300 group-hover:text-cream">{{ step.num }}</span>
+                </div>
+              </div>
+              <h4 class="font-display text-2xl text-navy mb-2">{{ ('process.steps.' + step.key + '.title') | translate }}</h4>
+              <p class="text-navy/80 text-sm leading-relaxed">{{ ('process.steps.' + step.key + '.text') | translate }}</p>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     INSIGHTS — Blog cards
+     ========================================================= -->
+<section class="relative py-20 lg:py-28 bg-navy overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <div appReveal class="eyebrow-line mb-5">{{ 'insights.eyebrow' | translate }}</div>
+        <h2 appReveal [revealDelay]="100" class="font-display text-display-md text-cream">
+          {{ 'insights.title' | translate }}<br>
+          <span class="italic-display">{{ 'insights.title_em' | translate }}</span>
+        </h2>
+      </div>
+      <div class="shrink-0">
+        <a routerLink="/about" appClickTrack="home.insights.all" class="btn-outline-gold">
+          {{ 'insights.cta' | translate }}
+        </a>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      @for (post of insights; track post.key; let i = $index) {
+      <article appReveal [revealDelay]="i * 120" class="card-image group cursor-pointer flex flex-col bg-navy-800">
+        <div class="aspect-[16/10] overflow-hidden shrink-0">
+          <img [src]="post.image" [alt]="('insights.items.' + post.key + '.title') | translate" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 lg:p-7 border-t border-gold/20 flex-1 flex flex-col">
+          <div class="text-gold-lt text-xs uppercase tracking-[0.2em] font-medium mb-3">
+            {{ ('insights.items.' + post.key + '.date') | translate }}
+          </div>
+          <h3 class="font-display text-2xl text-cream mb-3 group-hover:text-gold-lt transition-colors leading-snug">
+            {{ ('insights.items.' + post.key + '.title') | translate }}
+          </h3>
+          <p class="text-cream/85 text-sm sm:text-[15px] mb-6 leading-relaxed flex-1">
+            {{ ('insights.items.' + post.key + '.excerpt') | translate }}
+          </p>
+          <span class="text-gold-lt text-xs font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-2 mt-auto">
+            {{ 'insights.read' | translate }}
+            <span class="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+          </span>
+        </div>
+      </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     HUBS MARQUEE
+     ========================================================= -->
+<section class="relative py-10 lg:py-12 bg-navy-950 border-y border-gold/20 overflow-hidden">
+  <div class="marquee-viewport overflow-hidden">
+    <div class="marquee-track font-display text-cream/80 whitespace-nowrap">
+      @for (i of [0, 1]; track i) {
+      @for (h of hubs; track h) {
+      <span class="mx-8 sm:mx-10 text-2xl sm:text-3xl tracking-wide">{{ ('hubs.' + h) | translate }}</span>
+      <span class="text-gold text-xl sm:text-2xl">✦</span>
+      }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CTA FINAL
+     ========================================================= -->
+<section class="relative py-20 lg:py-28 bg-navy-gradient overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial opacity-70"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center">
+    <div appReveal class="eyebrow-line justify-center mb-6">{{ 'cta.eyebrow' | translate }}</div>
+    <h2 appReveal [revealDelay]="100" class="font-display text-display-lg text-cream leading-[1.02] mb-8 max-w-4xl mx-auto">
+      {{ 'cta.title' | translate }}<br>
+      <span class="italic-display">{{ 'cta.title_em' | translate }}</span>
+    </h2>
+    <p appReveal [revealDelay]="200" class="text-cream/85 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+      {{ 'cta.text' | translate }}
+    </p>
+    <a appReveal [revealDelay]="300" routerLink="/contact" appClickTrack="home.cta.final" class="btn-gold">
+      {{ 'nav.quote' | translate }}
+    </a>
+  </div>
+</section>

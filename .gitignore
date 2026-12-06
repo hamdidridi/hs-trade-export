@@ -1,0 +1,29 @@
+# Node
+node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/.env
+frontend/out-tsc/
+
+# Java / Maven
+backend/target/
+backend/.mvn/
+backend/*.iml
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+*.log
+
+# Docker
+mysql_data/

@@ -1,0 +1,90 @@
+<!-- HERO -->
+<section class="relative min-h-[52vh] lg:min-h-[58vh] bg-navy overflow-hidden flex items-center">
+  <div class="hero-image absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?w=2400&q=80&auto=format&fit=crop"
+      [alt]="'services_page.hero_image_alt' | translate"
+      class="w-full h-full object-cover blur-[2px]"
+      loading="eager">
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/45 via-navy/55 to-navy/85"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-32 pb-16 w-full">
+    <div appReveal class="eyebrow-line mb-6">{{ 'nav.services' | translate }}</div>
+    <h1 appReveal="fade" [revealDelay]="100" class="font-display font-light text-display-xl text-cream max-w-4xl">
+      {{ 'services_page.hero_title_1' | translate }} <span class="italic-display">{{ 'services_page.hero_title_em1' | translate }}</span>,<br>
+      {{ 'services_page.hero_title_2' | translate }}<span class="italic-display">{{ 'services_page.hero_title_em2' | translate }}</span>.
+    </h1>
+  </div>
+</section>
+
+<!-- SERVICES DÉTAILLÉS (image alternée gauche/droite) -->
+<section class="relative bg-cream text-navy">
+  @for (s of services; track s.key; let i = $index) {
+    @let isReversed = i % 2 === 1;
+
+    <article class="border-b border-gold-700/20 last:border-b-0">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          <!-- Image (order swap on odd index) -->
+          <div appReveal="clip" class="lg:col-span-6"
+               [class.lg:order-2]="isReversed">
+            <div class="card-image aspect-[5/4] shadow-luxe">
+              <img [src]="s.image" [alt]="('expertise.cards.' + s.key + '.title') | translate"
+                   class="w-full h-full object-cover" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div appReveal class="lg:col-span-6"
+               [class.lg:order-1]="isReversed">
+            <div class="step-num text-5xl lg:text-6xl mb-4">0{{ i + 1 }}</div>
+            <div class="eyebrow-line mb-5">{{ 'services_page.item_eyebrow' | translate }}</div>
+            <h2 class="font-display text-display-md text-navy mb-5">
+              {{ ('expertise.cards.' + s.key + '.title') | translate }}
+            </h2>
+            <p class="text-navy/85 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+              {{ ('expertise.cards.' + s.key + '.text') | translate }}
+            </p>
+
+            <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-3.5 mb-9">
+              @for (f of s.featureKeys; track f) {
+                <li class="flex items-start gap-3 text-navy">
+                  <span class="w-5 h-5 rounded-full border border-gold-700 flex items-center justify-center mt-0.5 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-700"></span>
+                  </span>
+                  <span class="text-sm sm:text-[15px] text-navy/90">{{ ('services_page.items.' + s.key + '.features.' + f) | translate }}</span>
+                </li>
+              }
+            </ul>
+
+            <a routerLink="/contact" appClickTrack="services.detail.{{ s.key }}" class="btn-outline-light">
+              {{ 'services_page.learn_more' | translate }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>
+
+<!-- CTA -->
+<section class="relative py-20 lg:py-28 bg-navy overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial opacity-70 pointer-events-none"></div>
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center">
+    <div appReveal class="eyebrow-line justify-center mb-6">{{ 'services_page.cta_eyebrow' | translate }}</div>
+    <h2 appReveal [revealDelay]="100" class="font-display text-display-lg text-cream mb-6 leading-[1.02]">
+      {{ 'services_page.cta_title' | translate }}<br>
+      <span class="italic-display">{{ 'services_page.cta_title_em' | translate }}</span>
+    </h2>
+    <p appReveal [revealDelay]="200" class="text-cream/85 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+      {{ 'services_page.cta_text' | translate }}
+    </p>
+    <a appReveal [revealDelay]="300" routerLink="/contact" appClickTrack="services.cta.contact" class="btn-gold">
+      {{ 'nav.quote' | translate }}
+    </a>
+  </div>
+</section>

@@ -1,0 +1,326 @@
+{
+  "brand": {
+    "name": "HS-Trade & Logistics",
+    "slogan": "International Commerce",
+    "tagline1": "An unmatched network.",
+    "tagline2": "Unseen opportunities."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "markets": "Markets",
+    "news": "News",
+    "contact": "Contact",
+    "quote": "Request a quote"
+  },
+  "hero": {
+    "title_line1": "We Connect",
+    "title_em": "Distant Markets",
+    "title_line3": "With Precision.",
+    "subtitle": "From the heart of the Mediterranean, we connect Europe, Africa and the Middle East.",
+    "cta_primary": "Discover our services",
+    "cta_secondary": "Contact us",
+    "image_alt": "International port",
+    "scroll": "Scroll",
+    "achievements": {
+      "partners": "Strategic partners",
+      "satisfaction": "Satisfaction rate",
+      "continents": "Continents covered"
+    }
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "title": "End-to-End",
+    "title_em": "Solutions.",
+    "description": "Integrated expertise at every stage of your supply chain, from initial sourcing to final delivery.",
+    "cta": "Explore services"
+  },
+  "process": {
+    "eyebrow": "Our Process",
+    "title": "A Seamless",
+    "title_em": "Journey.",
+    "cta": "Our approach",
+    "steps": {
+      "analysis":  { "title": "Analysis",   "text": "Understanding your objectives, constraints and opportunities." },
+      "sourcing":  { "title": "Sourcing",   "text": "Identifying the best partners and trade routes." },
+      "execution": { "title": "Execution",  "text": "Freight, customs clearance and multimodal coordination." },
+      "delivery":  { "title": "Delivery",   "text": "Real-time tracking, punctuality and cargo security." },
+      "support":   { "title": "Support",    "text": "Post-delivery follow-up and continuous improvement." }
+    }
+  },
+  "insights": {
+    "eyebrow": "Insights",
+    "title": "Ideas.",
+    "title_em": "Trends. Inspiration.",
+    "cta": "All articles",
+    "read": "Read article",
+    "items": {
+      "tunisia_hub": {
+        "date": "15 March 2026",
+        "title": "Tunisia, an emerging Mediterranean hub",
+        "excerpt": "How strategic positioning is attracting European investors."
+      },
+      "eu_customs": {
+        "date": "02 March 2026",
+        "title": "Understanding the new EU customs regulations",
+        "excerpt": "What is changing for your export operations in 2026."
+      },
+      "africa_sourcing": {
+        "date": "18 February 2026",
+        "title": "African sourcing: our routes to Lagos and Dakar",
+        "excerpt": "Lessons learned from three years of operations in West Africa."
+      }
+    }
+  },
+  "hubs": {
+    "tunis": "Tunis",
+    "marseille": "Marseille",
+    "rotterdam": "Rotterdam",
+    "istanbul": "Istanbul",
+    "dubai": "Dubai",
+    "dakar": "Dakar",
+    "lagos": "Lagos",
+    "barcelona": "Barcelona",
+    "le_havre": "Le Havre",
+    "alexandria": "Alexandria",
+    "casablanca": "Casablanca",
+    "beirut": "Beirut",
+    "antwerp": "Antwerp",
+    "genoa": "Genoa",
+    "abidjan": "Abidjan",
+    "douala": "Douala",
+    "riyadh": "Riyadh",
+    "doha": "Doha",
+    "jeddah": "Jeddah"
+  },
+  "cta": {
+    "eyebrow": "Next step",
+    "title": "Let's build together",
+    "title_em": "your next opportunity.",
+    "text": "An export project, a supply chain to structure, an opportunity to seize across European, African or Middle-Eastern markets — let's talk."
+  },
+  "expertise": {
+    "title": "Our expertise",
+    "subtitle": "Four pillars, one standard: excellence.",
+    "cards": {
+      "export":        { "title": "Export",               "text": "Sourcing, negotiation and secure international transactions." },
+      "logistics":     { "title": "Strategic logistics",   "text": "Optimised supply chain, from supplier to end customer." },
+      "sourcing":      { "title": "Sourcing & Consulting", "text": "Supplier identification, quality audit, best value for money." },
+      "customs":       { "title": "Customs compliance",    "text": "Documents, regulations, formalities — we handle every step." },
+      "consulting":    { "title": "Strategic consulting",  "text": "Market analysis, entry strategy, continuous flow optimisation." }
+    }
+  },
+  "excellence": {
+    "title": "Excellence",
+    "text": "Our commitment to operational rigour, transit security and international compliance guarantees a first-class service at every step."
+  },
+  "vision": {
+    "title": "Our vision",
+    "body": "HS Trade & Logistics is a Tunisian company specialised in international trade, export and strategic logistics. Located at the heart of the Mediterranean, we leverage an exceptional geographic position to connect European, African and Middle-Eastern markets.\n\nMore than a mere commercial intermediary, we are a growth partner that identifies, develops and materialises high-value opportunities for our clients. Through a carefully built international network, deep market mastery and a relentless pursuit of the best value for money, we unlock trade prospects that are often overlooked or hard to reach."
+  },
+  "about": {
+    "hero_eyebrow": "About",
+    "hero_title": "At the heart of the",
+    "hero_title_em": "Mediterranean.",
+    "image_alt": "Mediterranean Sea",
+    "vision_eyebrow": "Our vision",
+    "vision_title": "A partner for",
+    "vision_title_em": "growth.",
+    "values_eyebrow": "Core values",
+    "values_title": "What",
+    "values_title_em": "defines us.",
+    "values": {
+      "excellence":  { "title": "Excellence",  "text": "Operational rigour, transit security and international compliance." },
+      "precision":   { "title": "Precision",   "text": "Every step measured, every decision documented, every delivery on time." },
+      "vision":      { "title": "Vision",      "text": "Anticipating market trends and seizing opportunities ahead of the curve." },
+      "partnership": { "title": "Partnership", "text": "More than a service provider — a long-term growth partner." }
+    },
+    "stats_creation": "Founded",
+    "stats_continents": "Continents",
+    "stats_partners": "Partners"
+  },
+  "position": {
+    "title": "Our geographic position",
+    "subtitle": "At the heart of the Mediterranean, a natural crossroads between three continents."
+  },
+  "markets": {
+    "title": "Markets",
+    "europe":      { "title": "Europe",      "text": "Direct access to the main European hubs.",  "stat_label": "ports operated" },
+    "africa":      { "title": "Africa",      "text": "A rooted network, mastered routes.",        "stat_label": "active corridors" },
+    "middle_east": { "title": "Middle East", "text": "Long-term partnerships.",                   "stat_label": "strategic hubs" }
+  },
+  "markets_page": {
+    "hero_image_alt": "Maritime cargo",
+    "hero_title_1": "Three",
+    "hero_title_em1": "continents",
+    "hero_title_2": "one",
+    "hero_title_em2": "gateway",
+    "hubs_eyebrow": "Operated hubs",
+    "quote_1": "At the heart of the Mediterranean,",
+    "quote_em": "a pivotal crossroads",
+    "quote_2": "between three continents.",
+    "manifesto": "HS-Trade & Logistics — Manifesto"
+  },
+  "services_page": {
+    "title": "Services",
+    "subtitle": "An integrated offer, from strategy to execution.",
+    "hero_image_alt": "International port",
+    "hero_title_1": "An",
+    "hero_title_em1": "integrated offer",
+    "hero_title_2": "from strategy to ",
+    "hero_title_em2": "execution",
+    "item_eyebrow": "Service",
+    "learn_more": "Learn more",
+    "cta_eyebrow": "Tailor-made",
+    "cta_title": "We structure your supply chain",
+    "cta_title_em": "from end to end.",
+    "cta_text": "From initial sourcing to final delivery — a single point of contact, mastered execution.",
+    "items": {
+      "export": {
+        "features": {
+          "f1": "International sourcing",
+          "f2": "Commercial negotiation",
+          "f3": "Secure transactions",
+          "f4": "Complete documentation"
+        }
+      },
+      "logistics": {
+        "features": {
+          "f1": "Sea, air and land freight",
+          "f2": "Optimised multimodal routes",
+          "f3": "Real-time tracking",
+          "f4": "Transit insurance"
+        }
+      },
+      "sourcing": {
+        "features": {
+          "f1": "Supplier audits",
+          "f2": "Quality control",
+          "f3": "Price negotiation",
+          "f4": "Production monitoring"
+        }
+      },
+      "customs": {
+        "features": {
+          "f1": "Customs declarations",
+          "f2": "Certificates of origin",
+          "f3": "Up-to-date regulations",
+          "f4": "Tax & duty optimisation"
+        }
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "An opportunity, a project, a question — write to us.",
+    "hero_image_alt": "Contact",
+    "hero_title": "Let's write together",
+    "hero_title_em": "what comes next.",
+    "direct_eyebrow": "Direct contact",
+    "direct_title": "Let's stay",
+    "direct_title_em": "in touch.",
+    "info": {
+      "email_label": "Email",
+      "address_label": "Address",
+      "address_value": "Tunis, Tunisia",
+      "hours_label": "Business hours",
+      "weekdays": "Mon — Fri",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "closed": "Closed",
+      "response_sla": "Reply within 24h"
+    },
+    "form": {
+      "eyebrow": "New message",
+      "heading": "Tell us about your project.",
+      "full_name": "Full name",
+      "email": "Email address",
+      "company": "Company",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Message",
+      "consent": "By submitting this form, you agree that your data will be used to respond to your inquiry.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Message sent. We will get back to you shortly.",
+      "error": "An error occurred. Please try again."
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal notice",
+    "title": "Legal",
+    "title_em": "information.",
+    "toc": {
+      "publisher": "A / Publisher",
+      "contact": "B / Contact",
+      "hosting": "C / Hosting",
+      "ip": "D / Intellectual property"
+    },
+    "publisher_country": "Tunisia",
+    "hosting_frontend": "Vercel Inc. — Frontend",
+    "hosting_backend": "Render Inc. — Backend",
+    "ip_text": "The content of this website is protected. Any reproduction, even partial, is subject to prior written authorisation."
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Privacy",
+    "title_em": "policy.",
+    "intro": "We respect your privacy and process your personal data in compliance with GDPR.",
+    "toc": {
+      "collected": "A / Data collected",
+      "analytics": "B / Analytics",
+      "rights": "C / Your rights"
+    },
+    "collected_text": "Contact form: full name, email, company, phone, subject and message. This data is retained only for as long as needed to process your request.",
+    "analytics_text": "We anonymously measure user interactions (clicks per element) using a local session identifier. No data is shared with third parties.",
+    "rights_text": "You may at any time request access, rectification or erasure of your data at"
+  },
+  "admin": {
+    "private_space": "Private area",
+    "manifesto": "Manifesto",
+    "quote_1": "An",
+    "quote_em1": "unmatched",
+    "quote_2": "Unseen",
+    "quote_em2": "opportunities",
+    "auth_eyebrow": "Authentication",
+    "welcome": "Welcome.",
+    "login_subtitle": "Access the analytics dashboard.",
+    "username": "Username",
+    "password": "Password",
+    "signing_in": "Signing in…",
+    "sign_in": "Sign in",
+    "invalid_credentials": "Invalid credentials.",
+    "live": "Live",
+    "logout": "Sign out",
+    "dashboard_eyebrow": "Dashboard",
+    "analytics_title": "Analytics",
+    "analytics_period": "— 30 days",
+    "loading": "Loading…",
+    "kpi_volume": "01 / Volume",
+    "kpi_total_clicks": "Total clicks",
+    "kpi_elements": "02 / Elements",
+    "kpi_tracked_elements": "Tracked elements",
+    "kpi_pages": "03 / Pages",
+    "kpi_visited_pages": "Visited pages",
+    "top_elements": "Top elements",
+    "sorted_by_clicks": "Sorted by clicks",
+    "clicks_by_page": "Clicks by page",
+    "by_url": "By URL",
+    "no_data": "No data available yet.",
+    "load_error": "Unable to load statistics."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "legal": "Legal notice",
+    "privacy": "Privacy",
+    "contact_eyebrow": "Contact",
+    "cta_title": "Let's Move",
+    "cta_title_em": "Something Bold.",
+    "cta_btn": "Start your project",
+    "explore": "Explore",
+    "services_label": "Services",
+    "tagline": "A growth partner at the heart of the Mediterranean.",
+    "location": "Tunis — Tunisia"
+  }
+}

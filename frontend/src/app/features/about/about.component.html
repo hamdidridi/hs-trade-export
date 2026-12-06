@@ -1,0 +1,95 @@
+<!-- HERO ABOUT — image + display serif -->
+<section class="relative min-h-[52vh] lg:min-h-[58vh] bg-navy overflow-hidden flex items-center">
+  <div class="hero-image absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=2400&q=80&auto=format&fit=crop"
+      [alt]="'about.image_alt' | translate"
+      class="w-full h-full object-cover blur-[2px]"
+      loading="eager">
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/45 via-navy/55 to-navy/85"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-32 pb-16 w-full">
+    <div appReveal class="eyebrow-line mb-6">{{ 'about.hero_eyebrow' | translate }}</div>
+    <h1 appReveal="fade" [revealDelay]="100" class="font-display font-light text-display-xl text-cream max-w-4xl">
+      {{ 'about.hero_title' | translate }}<br>
+      <span class="italic-display">{{ 'about.hero_title_em' | translate }}</span>
+    </h1>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="relative py-20 lg:py-28 bg-cream text-navy">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28">
+        <div appReveal class="eyebrow-line mb-5">{{ 'about.vision_eyebrow' | translate }}</div>
+        <h2 appReveal [revealDelay]="100" class="font-display text-display-md text-navy">
+          {{ 'about.vision_title' | translate }}<br>
+          <span class="italic-display">{{ 'about.vision_title_em' | translate }}</span>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-8 space-y-6">
+        @for (para of paragraphs(); track $index) {
+          <p appReveal [revealDelay]="$index * 100"
+             class="text-navy/90 text-xl md:text-2xl leading-relaxed font-display font-light"
+             [class.italic-display]="$index === 1">
+            {{ para }}
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section class="relative py-20 lg:py-28 bg-navy overflow-hidden">
+  <div class="absolute inset-0 bg-navy-radial opacity-70 pointer-events-none"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div appReveal class="max-w-xl mb-12">
+      <div class="eyebrow-line mb-5">{{ 'about.values_eyebrow' | translate }}</div>
+      <h2 class="font-display text-display-md text-cream">
+        {{ 'about.values_title' | translate }}<br>
+        <span class="italic-display">{{ 'about.values_title_em' | translate }}</span>
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      @for (v of values; track v.num; let i = $index) {
+        <div appReveal [revealDelay]="i * 80" class="card-dark p-7 lg:p-8 group">
+          <div class="step-num text-4xl mb-5 group-hover:text-gold-lt transition-colors">{{ v.num }}</div>
+          <h3 class="font-display text-2xl text-cream mb-3 group-hover:text-gold-lt transition-colors">
+            {{ ('about.values.' + v.key + '.title') | translate }}
+          </h3>
+          <p class="text-cream/80 text-sm sm:text-[15px] leading-relaxed">
+            {{ ('about.values.' + v.key + '.text') | translate }}
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="relative py-16 lg:py-20 bg-cream text-navy">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="grid md:grid-cols-3 gap-0 border-y border-gold-700/25">
+      <div appReveal class="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-gold-700/25">
+        <div class="eyebrow mb-3">{{ 'about.stats_creation' | translate }}</div>
+        <div class="font-display text-6xl lg:text-7xl text-gold-700">2020</div>
+      </div>
+      <div appReveal [revealDelay]="100" class="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-gold-700/25">
+        <div class="eyebrow mb-3">{{ 'about.stats_continents' | translate }}</div>
+        <div class="font-display text-6xl lg:text-7xl text-gold-700">03</div>
+      </div>
+      <div appReveal [revealDelay]="200" class="p-8 lg:p-12">
+        <div class="eyebrow mb-3">{{ 'about.stats_partners' | translate }}</div>
+        <div class="font-display text-6xl lg:text-7xl text-gold-700">15<span class="text-4xl">+</span></div>
+      </div>
+    </div>
+  </div>
+</section>

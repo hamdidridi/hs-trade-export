@@ -14,6 +14,22 @@ export interface ContactPayload {
   website?: string;  // honeypot
 }
 
+export type ContactStatus = 'NEW' | 'READ' | 'ARCHIVED';
+
+export interface ContactMessageItem {
+  id: number;
+  fullName: string;
+  email: string;
+  company?: string | null;
+  phone?: string | null;
+  subject: string;
+  message: string;
+  locale?: string | null;
+  ipAddress?: string | null;
+  status: ContactStatus;
+  createdAt: string;
+}
+
 export interface AnalyticsSummary {
   totalClicks: number;
   from: string;
@@ -42,5 +58,13 @@ export class ApiService {
     if (to) q.set('to', to);
     const qs = q.toString() ? `?${q.toString()}` : '';
     return this.http.get<AnalyticsSummary>(`${this.base}/admin/analytics/summary${qs}`);
+  }
+
+  listContacts(status: ContactStatus = 'NEW'): Observable<ContactMessageItem[]> {
+    return this.http.get<ContactMessageItem[]>(`${this.base}/admin/contact?status=${status}`);
+  }
+
+  updateContactStatus(id: number, status: ContactStatus): Observable<ContactMessageItem> {
+    return this.http.patch<ContactMessageItem>(`${this.base}/admin/contact/${id}?status=${status}`, {});
   }
 }

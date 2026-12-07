@@ -6,6 +6,7 @@ import com.hstrade.api.repository.ContactMessageRepository;
 import com.hstrade.api.service.AnalyticsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
@@ -36,9 +37,12 @@ public class AdminAnalyticsController {
     }
 
     @PatchMapping("/contact/{id}")
-    public ContactMessage updateStatus(@PathVariable Long id, @RequestParam ContactMessage.Status status) {
-        var msg = contactRepo.findById(id).orElseThrow();
-        msg.setStatus(status);
-        return contactRepo.save(msg);
+    public ResponseEntity<ContactMessage> updateStatus(@PathVariable Long id, @RequestParam ContactMessage.Status status) {
+        return contactRepo.findById(id)
+                .map(msg -> {
+                    msg.setStatus(status);
+                    return ResponseEntity.ok(contactRepo.save(msg));
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

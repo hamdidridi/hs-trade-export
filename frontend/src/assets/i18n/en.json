@@ -308,7 +308,17 @@
     "clicks_by_page": "Clicks by page",
     "by_url": "By URL",
     "no_data": "No data available yet.",
-    "load_error": "Unable to load statistics."
+    "load_error": "Unable to load statistics.",
+    "tab_analytics": "Analytics",
+    "tab_messages": "Messages",
+    "messages_title": "Client",
+    "messages_subtitle": "— Messages",
+    "status_new": "New",
+    "status_read": "Read",
+    "status_archived": "Archived",
+    "mark_read": "Mark read",
+    "archive": "Archive",
+    "no_messages": "No messages in this category."
   },
   "footer": {
     "rights": "All rights reserved.",

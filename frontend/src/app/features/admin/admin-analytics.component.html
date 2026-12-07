@@ -20,94 +20,183 @@
   </div>
 
   <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 lg:pt-16">
-    <!-- Title -->
-    <div class="mb-12">
-      <div class="eyebrow-line mb-5">{{ 'admin.dashboard_eyebrow' | translate }}</div>
-      <h1 class="font-display text-display-md text-cream leading-none">
-        {{ 'admin.analytics_title' | translate }} <span class="italic-display">{{ 'admin.analytics_period' | translate }}</span>
-      </h1>
+    <!-- Title & Tabs -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <div class="eyebrow-line mb-5">{{ 'admin.dashboard_eyebrow' | translate }}</div>
+        <h1 class="font-display text-display-md text-cream leading-none">
+          @if (activeTab() === 'analytics') {
+            {{ 'admin.analytics_title' | translate }} <span class="italic-display">{{ 'admin.analytics_period' | translate }}</span>
+          } @else {
+            {{ 'admin.messages_title' | translate }} <span class="italic-display">{{ 'admin.messages_subtitle' | translate }}</span>
+          }
+        </h1>
+      </div>
+
+      <div class="inline-flex border border-gold/25 rounded-sm bg-navy-800/70 p-1 gap-1 self-start">
+        <button type="button" (click)="selectTab('analytics')"
+          class="px-4 py-2 text-xs uppercase tracking-[0.18em] font-semibold rounded-sm transition-colors"
+          [ngClass]="activeTab() === 'analytics' ? 'bg-gold text-navy' : 'text-cream/80 hover:text-gold'">
+          {{ 'admin.tab_analytics' | translate }}
+        </button>
+        <button type="button" (click)="selectTab('messages')"
+          class="px-4 py-2 text-xs uppercase tracking-[0.18em] font-semibold rounded-sm transition-colors inline-flex items-center gap-2"
+          [ngClass]="activeTab() === 'messages' ? 'bg-gold text-navy' : 'text-cream/80 hover:text-gold'">
+          <span>{{ 'admin.tab_messages' | translate }}</span>
+          @if (contacts().length > 0 && statusFilter() === 'NEW') {
+            <span class="px-1.5 py-0.5 text-xs rounded-sm font-mono"
+              [ngClass]="activeTab() === 'messages' ? 'bg-navy text-gold' : 'bg-gold/20 text-gold-lt'">
+              {{ contacts().length }}
+            </span>
+          }
+        </button>
+      </div>
     </div>
 
-    @if (loading()) {
-      <div class="border-t border-gold/20 py-20 text-center">
-        <p class="text-cream/80 eyebrow">{{ 'admin.loading' | translate }}</p>
-      </div>
-    } @else if (summary()) {
-      @let s = summary()!;
+    @if (activeTab() === 'analytics') {
+      @if (loading()) {
+        <div class="border-t border-gold/20 py-20 text-center">
+          <p class="text-cream/80 eyebrow">{{ 'admin.loading' | translate }}</p>
+        </div>
+      } @else if (summary()) {
+        @let s = summary()!;
 
-      <!-- KPIs -->
-      <div class="grid md:grid-cols-3 gap-5 mb-6">
-        <div class="card-dark p-7 lg:p-9">
-          <div class="step-num text-lg mb-4">{{ 'admin.kpi_volume' | translate }}</div>
-          <div class="font-display text-6xl lg:text-7xl text-gold mb-2 leading-none">{{ s.totalClicks }}</div>
-          <div class="text-cream/80 text-xs uppercase tracking-[0.18em] font-medium">{{ 'admin.kpi_total_clicks' | translate }}</div>
-        </div>
-        <div class="card-dark p-7 lg:p-9">
-          <div class="step-num text-lg mb-4">{{ 'admin.kpi_elements' | translate }}</div>
-          <div class="font-display text-6xl lg:text-7xl text-gold mb-2 leading-none">{{ s.topElements.length }}</div>
-          <div class="text-cream/80 text-xs uppercase tracking-[0.18em] font-medium">{{ 'admin.kpi_tracked_elements' | translate }}</div>
-        </div>
-        <div class="card-dark p-7 lg:p-9">
-          <div class="step-num text-lg mb-4">{{ 'admin.kpi_pages' | translate }}</div>
-          <div class="font-display text-6xl lg:text-7xl text-gold mb-2 leading-none">{{ s.byPage.length }}</div>
-          <div class="text-cream/80 text-xs uppercase tracking-[0.18em] font-medium">{{ 'admin.kpi_visited_pages' | translate }}</div>
-        </div>
-      </div>
-
-      <!-- Details -->
-      <div class="grid lg:grid-cols-2 gap-5">
-        <!-- Top elements -->
-        <div class="card-dark p-7 lg:p-9">
-          <div class="flex items-baseline justify-between mb-6">
-            <div>
-              <div class="step-num mb-1">A</div>
-              <h2 class="font-display text-3xl text-cream">{{ 'admin.top_elements' | translate }}</h2>
-            </div>
-            <span class="eyebrow">{{ 'admin.sorted_by_clicks' | translate }}</span>
+        <!-- KPIs -->
+        <div class="grid md:grid-cols-3 gap-5 mb-6">
+          <div class="card-dark p-7 lg:p-9">
+            <div class="step-num text-lg mb-4">{{ 'admin.kpi_volume' | translate }}</div>
+            <div class="font-display text-6xl lg:text-7xl text-gold mb-2 leading-none">{{ s.totalClicks }}</div>
+            <div class="text-cream/80 text-xs uppercase tracking-[0.18em] font-medium">{{ 'admin.kpi_total_clicks' | translate }}</div>
           </div>
-          <div class="space-y-2">
-            @for (e of s.topElements; track e.key; let i = $index) {
-              <div class="grid grid-cols-12 gap-4 items-baseline py-3 border-b border-gold/15 last:border-b-0">
-                <span class="col-span-2 sm:col-span-1 step-num">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
-                <span class="col-span-7 sm:col-span-8 text-cream/90 text-sm font-mono truncate">{{ e.key }}</span>
-                <span class="col-span-3 font-display text-2xl text-gold-lt text-right">{{ e.total }}</span>
+          <div class="card-dark p-7 lg:p-9">
+            <div class="step-num text-lg mb-4">{{ 'admin.kpi_elements' | translate }}</div>
+            <div class="font-display text-6xl lg:text-7xl text-gold mb-2 leading-none">{{ s.topElements.length }}</div>
+            <div class="text-cream/80 text-xs uppercase tracking-[0.18em] font-medium">{{ 'admin.kpi_tracked_elements' | translate }}</div>
+          </div>
+          <div class="card-dark p-7 lg:p-9">
+            <div class="step-num text-lg mb-4">{{ 'admin.kpi_pages' | translate }}</div>
+            <div class="font-display text-6xl lg:text-7xl text-gold mb-2 leading-none">{{ s.byPage.length }}</div>
+            <div class="text-cream/80 text-xs uppercase tracking-[0.18em] font-medium">{{ 'admin.kpi_visited_pages' | translate }}</div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="grid lg:grid-cols-2 gap-5">
+          <!-- Top elements -->
+          <div class="card-dark p-7 lg:p-9">
+            <div class="flex items-baseline justify-between mb-6">
+              <div>
+                <div class="step-num mb-1">A</div>
+                <h2 class="font-display text-3xl text-cream">{{ 'admin.top_elements' | translate }}</h2>
               </div>
-            }
-            @empty {
-              <p class="text-cream/75 text-sm">{{ 'admin.no_data' | translate }}</p>
-            }
-          </div>
-        </div>
-
-        <!-- By page -->
-        <div class="card-dark p-7 lg:p-9">
-          <div class="flex items-baseline justify-between mb-6">
-            <div>
-              <div class="step-num mb-1">B</div>
-              <h2 class="font-display text-3xl text-cream">{{ 'admin.clicks_by_page' | translate }}</h2>
+              <span class="eyebrow">{{ 'admin.sorted_by_clicks' | translate }}</span>
             </div>
-            <span class="eyebrow">{{ 'admin.by_url' | translate }}</span>
+            <div class="space-y-2">
+              @for (e of s.topElements; track e.key; let i = $index) {
+                <div class="grid grid-cols-12 gap-4 items-baseline py-3 border-b border-gold/15 last:border-b-0">
+                  <span class="col-span-2 sm:col-span-1 step-num">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+                  <span class="col-span-7 sm:col-span-8 text-cream/90 text-sm font-mono truncate">{{ e.key }}</span>
+                  <span class="col-span-3 font-display text-2xl text-gold-lt text-right">{{ e.total }}</span>
+                </div>
+              }
+              @empty {
+                <p class="text-cream/75 text-sm">{{ 'admin.no_data' | translate }}</p>
+              }
+            </div>
           </div>
-          <div class="space-y-2">
-            @for (p of s.byPage; track p.key; let i = $index) {
-              <div class="grid grid-cols-12 gap-4 items-baseline py-3 border-b border-gold/15 last:border-b-0">
-                <span class="col-span-2 sm:col-span-1 step-num">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
-                <span class="col-span-7 sm:col-span-8 text-cream/90 text-sm font-mono truncate">{{ p.key || '/' }}</span>
-                <span class="col-span-3 font-display text-2xl text-gold-lt text-right">{{ p.total }}</span>
+
+          <!-- By page -->
+          <div class="card-dark p-7 lg:p-9">
+            <div class="flex items-baseline justify-between mb-6">
+              <div>
+                <div class="step-num mb-1">B</div>
+                <h2 class="font-display text-3xl text-cream">{{ 'admin.clicks_by_page' | translate }}</h2>
               </div>
-            }
-            @empty {
-              <p class="text-cream/75 text-sm">{{ 'admin.no_data' | translate }}</p>
-            }
+              <span class="eyebrow">{{ 'admin.by_url' | translate }}</span>
+            </div>
+            <div class="space-y-2">
+              @for (p of s.byPage; track p.key; let i = $index) {
+                <div class="grid grid-cols-12 gap-4 items-baseline py-3 border-b border-gold/15 last:border-b-0">
+                  <span class="col-span-2 sm:col-span-1 step-num">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+                  <span class="col-span-7 sm:col-span-8 text-cream/90 text-sm font-mono truncate">{{ p.key || '/' }}</span>
+                  <span class="col-span-3 font-display text-2xl text-gold-lt text-right">{{ p.total }}</span>
+                </div>
+              }
+              @empty {
+                <p class="text-cream/75 text-sm">{{ 'admin.no_data' | translate }}</p>
+              }
+            </div>
           </div>
         </div>
-      </div>
+      } @else {
+        <div class="border-t border-gold/20 py-20 text-center">
+          <p class="text-gold-lt border-l-2 border-gold pl-4 py-2 inline-block text-sm sm:text-base">
+            {{ 'admin.load_error' | translate }}
+          </p>
+        </div>
+      }
     } @else {
-      <div class="border-t border-gold/20 py-20 text-center">
-        <p class="text-gold-lt border-l-2 border-gold pl-4 py-2 inline-block text-sm sm:text-base">
-          {{ 'admin.load_error' | translate }}
-        </p>
+      <!-- Status filters -->
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        @for (st of statuses; track st) {
+          <button type="button" (click)="loadContacts(st)"
+            class="px-4 py-2 text-xs uppercase tracking-[0.18em] font-semibold border rounded-sm transition-colors"
+            [ngClass]="statusFilter() === st ? 'bg-gold text-navy border-gold' : 'border-gold/25 text-cream/80 hover:border-gold hover:text-gold'">
+            {{ ('admin.status_' + st.toLowerCase()) | translate }}
+          </button>
+        }
       </div>
+
+      @if (contactsLoading()) {
+        <div class="border-t border-gold/20 py-20 text-center">
+          <p class="text-cream/80 eyebrow">{{ 'admin.loading' | translate }}</p>
+        </div>
+      } @else {
+        <div class="space-y-4">
+          @for (m of contacts(); track m.id) {
+            <article class="card-dark p-6 lg:p-8">
+              <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-gold/15">
+                <div>
+                  <div class="flex flex-wrap items-center gap-3 mb-2">
+                    <span class="badge-gold !py-1 !px-2.5">{{ m.status }}</span>
+                    @if (m.locale) {
+                      <span class="text-xs uppercase tracking-widest text-cream/75 font-mono">{{ m.locale }}</span>
+                    }
+                    <span class="text-xs text-cream/75 font-mono">{{ m.createdAt | date:'yyyy-MM-dd HH:mm' }}</span>
+                  </div>
+                  <h2 class="font-display text-2xl sm:text-3xl text-cream">{{ m.subject }}</h2>
+                  <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-cream/85">
+                    <span><strong>{{ m.fullName }}</strong></span>
+                    <a [href]="'mailto:' + m.email" class="text-gold-lt hover:underline">{{ m.email }}</a>
+                    @if (m.company) { <span>{{ m.company }}</span> }
+                    @if (m.phone) { <span class="font-mono">{{ m.phone }}</span> }
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  @if (m.status !== 'READ') {
+                    <button type="button" (click)="setStatus(m.id, 'READ')" class="btn-outline-gold !py-2 !px-4 !text-xs">
+                      {{ 'admin.mark_read' | translate }}
+                    </button>
+                  }
+                  @if (m.status !== 'ARCHIVED') {
+                    <button type="button" (click)="setStatus(m.id, 'ARCHIVED')" class="btn-outline-gold !py-2 !px-4 !text-xs">
+                      {{ 'admin.archive' | translate }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <p class="pt-5 text-cream/90 text-sm sm:text-base leading-relaxed whitespace-pre-line">{{ m.message }}</p>
+            </article>
+          }
+          @empty {
+            <div class="card-dark p-10 text-center">
+              <p class="text-cream/80 text-base">{{ 'admin.no_messages' | translate }}</p>
+            </div>
+          }
+        </div>
+      }
     }
   </div>
 </section>

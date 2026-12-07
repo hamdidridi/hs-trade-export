@@ -18,6 +18,7 @@
             "outputPath": "dist/hstrade-frontend",
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "baseHref": "/",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "assets": [

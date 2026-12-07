@@ -10,7 +10,7 @@ import { routes } from './app.routes';
 import { analyticsInterceptor } from './core/interceptors/analytics.interceptor';
 
 export function httpTranslateLoader(http: HttpClient) {
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+  return new TranslateHttpLoader(http, '/assets/i18n/', '.json');
 }
 
 export const appConfig: ApplicationConfig = {

@@ -308,7 +308,17 @@
     "clicks_by_page": "Clic per pagina",
     "by_url": "Per URL",
     "no_data": "Nessun dato disponibile al momento.",
-    "load_error": "Impossibile caricare le statistiche."
+    "load_error": "Impossibile caricare le statistiche.",
+    "tab_analytics": "Analytics",
+    "tab_messages": "Messaggi",
+    "messages_title": "Messaggi",
+    "messages_subtitle": "— Clienti",
+    "status_new": "Nuovi",
+    "status_read": "Letti",
+    "status_archived": "Archiviati",
+    "mark_read": "Segna letto",
+    "archive": "Archivia",
+    "no_messages": "Nessun messaggio in questa categoria."
   },
   "footer": {
     "rights": "Tutti i diritti riservati.",

@@ -1,0 +1,8 @@
+﻿{
+  "name": "hs-trade-export",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./frontend/dist/hstrade-frontend/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
